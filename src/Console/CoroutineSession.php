@@ -38,10 +38,18 @@ final readonly class CoroutineSession
      *
      * @return int The exit status that the work returned
      *
-     * @throws Throwable When the work, the database, or the scheduler fails
+     * @throws MysqlMigrationException When it runs in a coroutine, or Swoole cannot start the scheduler
+     * @throws Throwable               When the work or the database fails
      */
     public function run(string $connection, Closure $work): int
     {
+        // Inside a coroutine, Swoole would run the work and then end the process with a fatal error.
+        if (0 < Coroutine::getCid()) {
+            throw new MysqlMigrationException(
+                'The MySQL migration commands need a coroutine scheduler of their own and cannot run in a coroutine.',
+            );
+        }
+
         $status = 1;
         $failure = null;
         // The hooks of a scheduler apply to every later one; Swoole\Coroutine\run() hooks everything unless told.
@@ -74,7 +82,7 @@ final readonly class CoroutineSession
 
         if (!$started) {
             throw new MysqlMigrationException(
-                'The MySQL migration commands need a coroutine scheduler of their own and cannot run inside one.',
+                'Swoole could not start the coroutine scheduler of the MySQL migrations.',
             );
         }
 
