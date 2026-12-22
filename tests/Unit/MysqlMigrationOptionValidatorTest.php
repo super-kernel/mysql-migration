@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace SuperKernel\MysqlMigration\Tests\Unit;
 
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 use PHPUnit\Framework\TestCase;
 use SuperKernel\MysqlMigration\Config\MysqlMigrationConfig;
 use SuperKernel\MysqlMigration\Config\MysqlMigrationOptionValidator;
@@ -84,11 +85,10 @@ final class MysqlMigrationOptionValidatorTest extends TestCase
         MysqlMigrationOptionValidator::validate($config);
     }
 
+    #[DoesNotPerformAssertions]
     public function testTheLimitsAreAccepted(): void
     {
         MysqlMigrationOptionValidator::validate(new MysqlMigrationConfig('m', '/srv/sql', str_repeat('$', 64), 1));
         MysqlMigrationOptionValidator::validate(new MysqlMigrationConfig('m', lockWaitTimeout: 31536000));
-
-        $this->expectNotToPerformAssertions();
     }
 }

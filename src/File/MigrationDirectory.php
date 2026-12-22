@@ -56,7 +56,7 @@ final class MigrationDirectory
         }
 
         // glob() finds nothing inside a PHAR, so the directory is listed through its iterator.
-        /** @var array<string, SplFileInfo> $entries */
+        /** @var array<array-key, SplFileInfo> $entries By file name, an integer key when the name is numeric */
         $entries = [];
 
         foreach ($iterator as $entry) {

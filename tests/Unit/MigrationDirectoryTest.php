@@ -6,6 +6,7 @@ namespace SuperKernel\MysqlMigration\Tests\Unit;
 
 use FilesystemIterator;
 use PHPUnit\Framework\TestCase;
+use Random\RandomException;
 use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
 use SplFileInfo;
@@ -33,6 +34,7 @@ final class MigrationDirectoryTest extends TestCase
 {
     private string $directory;
 
+    /** @throws RandomException When the system has no source of randomness */
     protected function setUp(): void
     {
         $this->directory = sys_get_temp_dir() . '/mysql-migration-test-' . bin2hex(random_bytes(6));
