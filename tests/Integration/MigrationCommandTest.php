@@ -6,6 +6,7 @@ namespace SuperKernel\MysqlMigration\Tests\Integration;
 
 use PDO;
 use PHPUnit\Framework\TestCase;
+use Random\RandomException;
 use SuperKernel\Mysql\Config\MysqlConfig;
 use SuperKernel\Mysql\Config\MysqlOptionLoader;
 use SuperKernel\Mysql\Factory\MysqlFactory;
@@ -69,6 +70,7 @@ final class MigrationCommandTest extends TestCase
 
     private string $prefix = '';
 
+    /** @throws RandomException When the system has no source of randomness */
     protected function setUp(): void
     {
         $this->database = MysqlServer::settings()['database'];

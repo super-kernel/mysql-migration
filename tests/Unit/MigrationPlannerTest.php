@@ -17,7 +17,6 @@ use SuperKernel\MysqlMigration\Plan\MigrationPlanner;
 use SuperKernel\MysqlMigration\Plan\PlanEntry;
 
 use function array_map;
-use function array_values;
 use function count;
 use function sprintf;
 
@@ -56,7 +55,7 @@ final class MigrationPlannerTest extends TestCase
             $first,
             $second,
         ], [
-            $this->record($first, MigrationState::Applied, 1),
+            $this->record($first, MigrationState::Applied),
         ]);
 
         self::assertSame([], $plan->problems);
@@ -86,8 +85,8 @@ final class MigrationPlannerTest extends TestCase
             ]),
             $third,
         ], [
-            $this->record($first, MigrationState::Applied, 1),
-            $this->record($third, MigrationState::Applied, 1),
+            $this->record($first, MigrationState::Applied),
+            $this->record($third, MigrationState::Applied),
         ]);
 
         self::assertSame(
@@ -113,7 +112,7 @@ final class MigrationPlannerTest extends TestCase
         $renamed = $this->file(1, 'make_notes', [
             'CREATE TABLE notes (id INT)',
         ]);
-        $record = $this->record($applied, MigrationState::Applied, 1);
+        $record = $this->record($applied, MigrationState::Applied);
         $changed = '1_create_notes.sql changed after its statements took effect; restore it, and change the schema with'
             . ' a new migration instead.';
 
@@ -158,7 +157,6 @@ final class MigrationPlannerTest extends TestCase
                     'ALTER TABLE notes ADD COLUMN tags JSON',
                 ]),
                 MigrationState::Applied,
-                1,
             ),
         ]);
 
@@ -206,7 +204,7 @@ final class MigrationPlannerTest extends TestCase
             'ALTER TABLE notes ADD COLUMN flag INT',
             'ALTER TABLE notes ADD COLUMN mark INT',
         ]);
-        $record = $this->record($file, MigrationState::Running, 1);
+        $record = $this->record($file, MigrationState::Running);
 
         $plan = $this->plan([
             $file,
@@ -244,7 +242,7 @@ final class MigrationPlannerTest extends TestCase
         $plan = $this->plan([
             $file,
         ], [
-            $this->record($file, MigrationState::Running, 1),
+            $this->record($file, MigrationState::Running),
         ]);
 
         self::assertSame([], $plan->problems);
@@ -284,17 +282,18 @@ final class MigrationPlannerTest extends TestCase
         );
     }
 
-    private function record(MigrationFile $file, MigrationState $state, int $applied): MigrationRecord
+    /** Records the file with its first statement applied, finished when that is its only statement. */
+    private function record(MigrationFile $file, MigrationState $state): MigrationRecord
     {
         return new MigrationRecord(
             $file->version,
             $file->description,
             $state,
-            $applied,
-            Checksum::of($file->statements ?? [], $applied),
+            1,
+            Checksum::of($file->statements ?? [], 1),
             null,
             '2026-12-19 10:00:00.000000',
-            MigrationState::Applied === $state && count($file->statements ?? []) === $applied
+            MigrationState::Applied === $state && 1 === count($file->statements ?? [])
                 ? '2026-12-19 10:00:01.000000'
                 : null,
         );
@@ -326,7 +325,7 @@ final class MigrationPlannerTest extends TestCase
     {
         $states = [];
 
-        foreach (array_values($plan->entries) as $entry) {
+        foreach ($plan->entries as $entry) {
             $states[$entry->version] = $entry->state;
         }
 

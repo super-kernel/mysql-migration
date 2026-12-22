@@ -7,6 +7,7 @@ namespace SuperKernel\MysqlMigration\Tests\Unit;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
+use ReflectionException;
 use SuperKernel\Command\Attribute\Command as AttributeCommand;
 use SuperKernel\Config\Exception\ConfigurationNotFoundException;
 use SuperKernel\Mysql\Config\MysqlOptionLoader;
@@ -46,7 +47,11 @@ final class CommandTest extends TestCase
         ];
     }
 
-    /** @param class-string<Command> $class */
+    /**
+     * @param class-string<Command> $class
+     *
+     * @throws ReflectionException When the command class does not exist
+     */
     #[DataProvider('commands')]
     public function testEachCommandIsDeclaredForDiscovery(string $class, string $name, string $description): void
     {
