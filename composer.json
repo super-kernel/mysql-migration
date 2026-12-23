@@ -12,7 +12,7 @@
         "super-kernel/config": "self.version",
         "super-kernel/contract": "self.version",
         "super-kernel/mysql": "self.version",
-        "symfony/console": "^8.1.9"
+        "symfony/console": "^8.2.2"
     },
     "require-dev": {
         "ext-pdo": "*",
