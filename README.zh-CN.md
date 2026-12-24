@@ -159,7 +159,7 @@ Version Description  State   Finished at
 
 ## 文档
 
-开发者文档介绍了配置、文件格式及其拆分规则、失败与修复、打包后的二进制程序以及不要这样做的事项：[SuperKernel MySQL Migration](https://github.com/super-kernel/.github/blob/main/docs/components/mysql-migration.zh-CN.md)。
+开发者文档介绍了配置、文件格式及其拆分规则、失败与修复、打包后的二进制程序以及不要这样做的事项：[SuperKernel MySQL Migration](https://github.com/super-kernel/.github/blob/main/docs/zh-CN/components/mysql-migration.md)。
 
 ## 许可证
 

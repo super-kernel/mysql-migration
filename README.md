@@ -159,7 +159,7 @@ A binary that `skernel package` builds runs the same commands, such as `./target
 
 ## Documentation
 
-The developer documentation covers the configuration, the file format and its splitting rules, failures and repairs, packaged binaries, and what not to do: [SuperKernel MySQL Migration](https://github.com/super-kernel/.github/blob/main/docs/components/mysql-migration.md).
+The developer documentation covers the configuration, the file format and its splitting rules, failures and repairs, packaged binaries, and what not to do: [SuperKernel MySQL Migration](https://github.com/super-kernel/.github/blob/main/docs/en/components/mysql-migration.md).
 
 ## License
 
