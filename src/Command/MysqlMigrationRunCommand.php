@@ -23,6 +23,7 @@ use function is_string;
     name: self::NAME,
     description: self::DESCRIPTION,
 )]
+/** @internal The command mysql:migration:run; run it by that name. */
 final class MysqlMigrationRunCommand extends Command
 {
     private const string NAME = 'mysql:migration:run';
