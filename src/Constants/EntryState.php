@@ -4,7 +4,11 @@ declare(strict_types=1);
 
 namespace SuperKernel\MysqlMigration\Constants;
 
-/** How a migration file and its record in the history table compare. */
+/**
+ * How a migration file and its record in the history table compare.
+ *
+ * @internal the runner and the status report classify files with it; it is not part of the API
+ */
 enum EntryState
 {
     /** Every statement of the file took effect. */

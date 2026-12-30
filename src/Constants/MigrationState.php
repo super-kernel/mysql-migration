@@ -4,7 +4,11 @@ declare(strict_types=1);
 
 namespace SuperKernel\MysqlMigration\Constants;
 
-/** The state of a migration file that the history table records. */
+/**
+ * The state of a migration file that the history table records.
+ *
+ * @internal the values that the history table stores; it is not part of the API
+ */
 enum MigrationState: string
 {
     /** A run applies the file, or a run stopped during one of its statements. */

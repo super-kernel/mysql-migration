@@ -25,7 +25,6 @@ final class MysqlItem
             poolOption: new PoolOption(
                 factory: new MysqlConnectionFactory(),
                 capacity: new CoroutineCapacity(2),
-                maxConnections: 2,
             ),
             host: $host,
             port: $port,
