@@ -22,7 +22,8 @@
         "super-kernel/annotator": "self.version",
         "super-kernel/context": "self.version",
         "super-kernel/di": "self.version",
-        "super-kernel/pool": "self.version"
+        "super-kernel/pool": "self.version",
+        "super-kernel/testing": "self.version"
     },
     "autoload": {
         "psr-4": {

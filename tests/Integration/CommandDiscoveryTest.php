@@ -7,12 +7,8 @@ namespace SuperKernel\MysqlMigration\Tests\Integration;
 use PHPUnit\Framework\Attributes\PreserveGlobalState;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 use PHPUnit\Framework\TestCase;
-use ReflectionClass;
 use ReflectionException;
 use SuperKernel;
-use SuperKernel\Annotator\AnnotationCollector;
-use SuperKernel\Annotator\Model\AttributeMetadata;
-use SuperKernel\Annotator\Model\PackageAnnotations;
 use SuperKernel\Config\Exception\ConfigurationNotFoundException;
 use SuperKernel\Context\ApplicationContext;
 use SuperKernel\Di\Container;
@@ -21,6 +17,7 @@ use SuperKernel\MysqlMigration\Config\MigrationTargetResolver;
 use SuperKernel\MysqlMigration\Tests\Fixture\Discovery\MysqlItems;
 use SuperKernel\MysqlMigration\Tests\Fixture\Discovery\SeveralMigrationItems;
 use SuperKernel\MysqlMigration\Tests\Fixture\Discovery\SingleMigrationItem;
+use SuperKernel\Testing\TestContainer;
 use Symfony\Component\Console\CommandLoader\CommandLoaderInterface;
 use Throwable;
 
@@ -108,16 +105,6 @@ final class CommandDiscoveryTest extends TestCase
     private function container(?string $migrations = null): Container
     {
         $classes = [
-            SuperKernel\Di\Definer\ProviderDefiner::class,
-            SuperKernel\Di\Definer\FactoryDefiner::class,
-            SuperKernel\Di\Definer\ClassDefiner::class,
-            SuperKernel\Di\Resolver\FactoryResolver::class,
-            SuperKernel\Di\Resolver\ProviderResolver::class,
-            SuperKernel\Di\Resolver\ClassResolver::class,
-            SuperKernel\Di\Resolver\PropertyResolver::class,
-            SuperKernel\Di\Resolver\MethodResolver::class,
-            SuperKernel\Di\PropertyHandler\AutowiredPropertyHandler::class,
-            SuperKernel\Reflector\Provider\ReflectorProvider::class,
             SuperKernel\Config\Provider\ConfigProvider::class,
             SuperKernel\Command\Provider\CommandLoaderProvider::class,
             SuperKernel\Mysql\Factory\MysqlFactory::class,
@@ -133,17 +120,7 @@ final class CommandDiscoveryTest extends TestCase
             $classes[] = $migrations;
         }
 
-        $metadata = [];
-
-        foreach ($classes as $class) {
-            foreach (new ReflectionClass($class)->getAttributes() as $attribute) {
-                $metadata[$class][] = new AttributeMetadata($attribute->newInstance());
-            }
-        }
-
-        $container = new Container(new AnnotationCollector([
-            new PackageAnnotations('super-kernel/mysql-migration-test', null, $metadata, [], []),
-        ]));
+        $container = TestContainer::create($classes);
         ApplicationContext::setContainer($container);
 
         return $container;
