@@ -12,7 +12,7 @@
 composer require super-kernel/mysql-migration
 ```
 
-本包基于 `super-kernel/mysql`，SKERNEL 会把它需要的 `pdo_mysql` 和 Swoole 扩展构建进项目的 PHP；本包通过 `super-kernel/command` 注册命令。它需要 MySQL 8.0 或更高版本，这些版本中修改数据库结构的 InnoDB 语句要么完整生效，要么完全不生效。
+本包基于 `super-kernel/mysql`，SKERNEL 会把它需要的 `pdo_mysql` 和 Swoole 扩展构建进项目的 PHP；本包通过 `super-kernel/command` 注册命令。它需要 MySQL 8.0.19 或更高版本，即 `super-kernel/mysql` 所要求的服务器；从 MySQL 8.0 起，修改数据库结构的 InnoDB 语句要么完整生效，要么完全不生效。
 
 ## 提供的能力
 
@@ -28,7 +28,7 @@ composer require super-kernel/mysql-migration
 - 用 PHP 编写的迁移，或回滚迁移；
 - 乱序执行文件、迁移到指定版本、试运行或基线；
 - 改变会话的语句，例如 `SET`、`USE` 或 `START TRANSACTION`；
-- MySQL 8.0 及以上版本以外的数据库服务器；
+- MySQL 8.0.19 及以上版本以外的数据库服务器；
 - 在服务启动时执行迁移：只有这些命令会执行迁移。
 
 ## 快速开始
@@ -153,7 +153,7 @@ Version Description  State   Finished at
 - 运行期间，MySQL 的 `lock_wait_timeout` 等于条目的 `lockWaitTimeout`，因此一条语句等待元数据锁的时间超过它时会失败，而不是让这张表上之后的所有查询都排在它后面；运行结束后这项设置会被恢复。
 - 第二次运行会不限时地等待第一次运行结束，并输出 `Another migration run holds the lock of app; waiting.`；有运行正在进行时，`repair` 会拒绝执行。
 - 当 `run` 会拒绝运行时，`status` 以状态 1 退出，否则以 0 退出，存在待执行文件时也是 0。
-- 服务器版本低于 MySQL 8.0 或者是 MariaDB 时，会抛出 `SuperKernel\MysqlMigration\Exception\MysqlMigrationException`，消息为 `MySQL migrations need MySQL 8.0 or later; the server reports 5.7.44.`。没有声明条目时，命令会抛出 `SuperKernel\Config\Exception\ConfigurationNotFoundException`，消息为 `No MySQL migration item is declared; declare a MysqlMigrationConfig with #[Configuration].`；条目设置无效，或者它的 MySQL 条目不存在或没有指定数据库时，会抛出 `SuperKernel\MysqlMigration\Exception\InvalidMysqlMigrationConfigurationException`。
+- 服务器版本低于 MySQL 8.0.19 或者是 MariaDB 时，会抛出 `SuperKernel\MysqlMigration\Exception\MysqlMigrationException`，消息为 `MySQL migrations need MySQL 8.0.19 or later; the server reports 5.7.44.`。没有声明条目时，命令会抛出 `SuperKernel\Config\Exception\ConfigurationNotFoundException`，消息为 `No MySQL migration item is declared; declare a MysqlMigrationConfig with #[Configuration].`；条目设置无效，或者它的 MySQL 条目不存在或没有指定数据库时，会抛出 `SuperKernel\MysqlMigration\Exception\InvalidMysqlMigrationConfigurationException`。
 - 命令和配置条目从构建元数据中发现：添加、删除或修改条目之后，请重新运行 `skernel build`，或者用会先构建的 `skernel run` 启动。迁移文件在命令运行时读取，因此新增文件不需要重新构建，但打包后的二进制程序只包含构建时的文件。
 
 ## 文档

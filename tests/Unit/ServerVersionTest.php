@@ -17,6 +17,14 @@ final class ServerVersionTest extends TestCase
             '8.0.36',
             true,
         ];
+        yield 'MySQL 8.0.19, the oldest supported' => [
+            '8.0.19',
+            true,
+        ];
+        yield 'MySQL 8.0.18' => [
+            '8.0.18',
+            false,
+        ];
         yield 'MySQL 8.4' => [
             '8.4.3',
             true,
@@ -48,7 +56,7 @@ final class ServerVersionTest extends TestCase
     }
 
     #[DataProvider('versions')]
-    public function testOnlyMysql8AndLaterIsSupported(string $version, bool $supported): void
+    public function testOnlyMysql8019AndLaterIsSupported(string $version, bool $supported): void
     {
         self::assertSame($supported, ServerVersion::supported($version));
     }
