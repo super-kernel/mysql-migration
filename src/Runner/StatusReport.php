@@ -31,7 +31,7 @@ final class StatusReport
      *             run from starting
      *
      * @throws MysqlExceptionInterface When MySQL fails
-     * @throws MysqlMigrationException When the server is not MySQL 8.0 or later, or a record is unreadable
+     * @throws MysqlMigrationException When the server is not MySQL 8.0.19 or later, or a record is unreadable
      */
     public static function execute(
         Database        $database,

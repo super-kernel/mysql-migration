@@ -31,7 +31,7 @@ final class RepairRun
      * @return int 0 when the outcome is recorded, 1 when a run holds the lock or nothing can be repaired
      *
      * @throws MysqlExceptionInterface When MySQL fails
-     * @throws MysqlMigrationException When the server is not MySQL 8.0 or later, or a record is unreadable
+     * @throws MysqlMigrationException When the server is not MySQL 8.0.19 or later, or a record is unreadable
      */
     public static function execute(
         Database        $database,

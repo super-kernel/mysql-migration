@@ -34,7 +34,7 @@ final class MigrationRun
      * @return int 0 when every pending file took effect, 1 when a problem or a statement stopped the run
      *
      * @throws MysqlExceptionInterface When MySQL fails outside the statements of the files
-     * @throws MysqlMigrationException When the server is not MySQL 8.0 or later, or the lock cannot be taken
+     * @throws MysqlMigrationException When the server is not MySQL 8.0.19 or later, or the lock cannot be taken
      * @throws LogicException          When a pending entry has no file
      */
     public static function execute(

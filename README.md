@@ -12,7 +12,7 @@
 composer require super-kernel/mysql-migration
 ```
 
-The package builds on `super-kernel/mysql`, whose `pdo_mysql` and Swoole extensions SKERNEL builds into the project's PHP, and registers its commands through `super-kernel/command`. It needs MySQL 8.0 or later, whose InnoDB statements that change the schema take effect completely or not at all.
+The package builds on `super-kernel/mysql`, whose `pdo_mysql` and Swoole extensions SKERNEL builds into the project's PHP, and registers its commands through `super-kernel/command`. It needs MySQL 8.0.19 or later, the server that `super-kernel/mysql` requires; from MySQL 8.0 on, InnoDB statements that change the schema take effect completely or not at all.
 
 ## What it provides
 
@@ -28,7 +28,7 @@ It does not provide:
 - migrations written in PHP, or down migrations;
 - files out of order, a target version, a dry run, or a baseline;
 - statements that change the session, such as `SET`, `USE`, or `START TRANSACTION`;
-- database servers other than MySQL 8.0 or later;
+- database servers other than MySQL 8.0.19 or later;
 - migrations when the service starts: only the commands apply them.
 
 ## Quick start
@@ -153,7 +153,7 @@ A binary that `skernel package` builds runs the same commands, such as `./target
 - During a run, MySQL's `lock_wait_timeout` is the item's `lockWaitTimeout`, so a statement that waits longer for a metadata lock fails instead of queueing every later query on its table; the setting is restored afterwards.
 - A second run waits for the first without a limit and prints `Another migration run holds the lock of app; waiting.`; `repair` refuses while a run is in progress.
 - `status` exits with status 1 when `run` would refuse to start, and with 0 otherwise, pending files included.
-- A server older than MySQL 8.0, or MariaDB, raises `SuperKernel\MysqlMigration\Exception\MysqlMigrationException` with `MySQL migrations need MySQL 8.0 or later; the server reports 5.7.44.` Without a declared item, the commands raise `SuperKernel\Config\Exception\ConfigurationNotFoundException` with `No MySQL migration item is declared; declare a MysqlMigrationConfig with #[Configuration].`, and an item with invalid settings, or whose MySQL item is missing or names no database, raises `SuperKernel\MysqlMigration\Exception\InvalidMysqlMigrationConfigurationException`.
+- A server older than MySQL 8.0.19, or MariaDB, raises `SuperKernel\MysqlMigration\Exception\MysqlMigrationException` with `MySQL migrations need MySQL 8.0.19 or later; the server reports 5.7.44.` Without a declared item, the commands raise `SuperKernel\Config\Exception\ConfigurationNotFoundException` with `No MySQL migration item is declared; declare a MysqlMigrationConfig with #[Configuration].`, and an item with invalid settings, or whose MySQL item is missing or names no database, raises `SuperKernel\MysqlMigration\Exception\InvalidMysqlMigrationConfigurationException`.
 - The commands and the configuration items are found in the build metadata: run `skernel build` again after adding, removing, or changing items, or start with `skernel run`, which builds first. Migration files are read when a command runs, so a new file needs no build, but a packaged binary holds the files that it was built with.
 
 ## Documentation
