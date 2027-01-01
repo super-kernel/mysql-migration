@@ -153,7 +153,7 @@ Version Description  State   Finished at
 - 运行期间，MySQL 的 `lock_wait_timeout` 等于条目的 `lockWaitTimeout`，因此一条语句等待元数据锁的时间超过它时会失败，而不是让这张表上之后的所有查询都排在它后面；运行结束后这项设置会被恢复。
 - 第二次运行会不限时地等待第一次运行结束，并输出 `Another migration run holds the lock of app; waiting.`；有运行正在进行时，`repair` 会拒绝执行。
 - 当 `run` 会拒绝运行时，`status` 以状态 1 退出，否则以 0 退出，存在待执行文件时也是 0。
-- 服务器版本低于 MySQL 8.0.19 或者是 MariaDB 时，会抛出 `SuperKernel\MysqlMigration\Exception\MysqlMigrationException`，消息为 `MySQL migrations need MySQL 8.0.19 or later; the server reports 5.7.44.`。没有声明条目时，命令会抛出 `SuperKernel\Config\Exception\ConfigurationNotFoundException`，消息为 `No MySQL migration item is declared; declare a MysqlMigrationConfig with #[Configuration].`；条目设置无效，或者它的 MySQL 条目不存在或没有指定数据库时，会抛出 `SuperKernel\MysqlMigration\Exception\InvalidMysqlMigrationConfigurationException`。
+- 服务器版本低于 MySQL 8.0.19 或者是 MariaDB 时，会抛出 `SuperKernel\MysqlMigration\Exception\MysqlMigrationException`，消息为 `MySQL migrations need MySQL 8.0.19 or later; the server reports 8.0.18.`。没有声明条目时，命令会抛出 `SuperKernel\Config\Exception\ConfigurationNotFoundException`，消息为 `No MySQL migration item is declared; declare a MysqlMigrationConfig with #[Configuration].`；条目设置无效，或者它的 MySQL 条目不存在或没有指定数据库时，会抛出 `SuperKernel\MysqlMigration\Exception\InvalidMysqlMigrationConfigurationException`。
 - 命令和配置条目从构建元数据中发现：添加、删除或修改条目之后，请重新运行 `skernel build`，或者用会先构建的 `skernel run` 启动。迁移文件在命令运行时读取，因此新增文件不需要重新构建，但打包后的二进制程序只包含构建时的文件。
 
 ## 文档
